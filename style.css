@@ -36,7 +36,7 @@ img{display:block;max-width:100%;-webkit-user-drag:none;user-drag:none;-webkit-t
 .hand{font-family:"Caveat","Segoe Print","Bradley Hand",cursive;font-weight:700;line-height:1.1}
 .serif{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-weight:600;line-height:1.06;letter-spacing:-.005em}
 .fx{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.scene{position:relative;padding:74px var(--pad) 74px max(20px,env(safe-area-inset-right));padding-top:max(74px,env(safe-area-inset-top))}
+.scene{position:relative;overflow-x:clip;padding:74px var(--pad) 74px max(20px,env(safe-area-inset-right));padding-top:max(74px,env(safe-area-inset-top))}
 
 /* top reading progress hairline */
 #prog{
@@ -247,7 +247,7 @@ body.locked .hero-card{opacity:0;transform:translateY(18px) scale(.985)}
 .greet{max-width:25em;font-size:16px;color:var(--muted);margin-bottom:18px;line-height:1.72}
 .hero .tw{color:var(--wine2);opacity:.38}.hero .tw.d2{color:var(--gold);opacity:.5}.hero .tw.d3{color:var(--wine);opacity:.34}
 
-/* falling dried rose petals (hero, GPU-only, paused offscreen & off in lite mode) */
+/* falling dried rose petals (hero, pure GPU 2D transform, paused offscreen) */
 #petals{z-index:0}
 #petals.off *{animation-play-state:paused!important}
 .petal{
@@ -257,7 +257,6 @@ body.locked .hero-card{opacity:0;transform:translateY(18px) scale(.985)}
 }
 .petal svg{
   display:block;width:var(--sz,18px);height:auto;color:var(--c,#C87285);
-  filter:drop-shadow(0 3px 4px rgba(84,21,39,.14));
   animation:petalSway var(--sw,5s) ease-in-out var(--del,0s) infinite alternate;
 }
 @keyframes petalFall{
@@ -267,8 +266,8 @@ body.locked .hero-card{opacity:0;transform:translateY(18px) scale(.985)}
   100%{transform:translate3d(var(--dx,36px),112svh,0) rotate(var(--rot,220deg));opacity:0}
 }
 @keyframes petalSway{
-  from{transform:translateX(-14px) rotateY(-22deg) rotate(-14deg)}
-  to{transform:translateX(14px) rotateY(22deg) rotate(14deg)}
+  from{transform:translate3d(-14px,0,0) rotate(-14deg)}
+  to{transform:translate3d(14px,0,0) rotate(14deg)}
 }
 
 /* gallery - physical linen photo album */
@@ -356,6 +355,7 @@ body.locked .hero-card{opacity:0;transform:translateY(18px) scale(.985)}
   -webkit-backface-visibility:hidden;backface-visibility:hidden;
 }
 .pfront{
+  transform:rotateY(0deg);
   background:var(--paper);
   border:1px solid rgba(184,139,74,.38);
   box-shadow:0 10px 22px -12px rgba(46,28,33,.24),inset 0 0 0 5px var(--paper),inset 0 0 0 6px rgba(126,36,60,.14);

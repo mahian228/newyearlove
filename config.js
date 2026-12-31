@@ -39,19 +39,19 @@ window.CONFIG = {
   // Photos: put files in /photos. w/h = real pixel size (any size ratio works; used to prevent layout shift).
   // Landscape photos (w > h) automatically get a wide card. Missing files show a cute placeholder.
   photos: [
-    { src: "photos/IMG_20250329_234341.jpg", w: 3104, h: 2625, caption: "Half hearts, whole love", date: "March 29, 2025" },
-    { src: "photos/IMG20250410155402.jpg", w: 2592, h: 1458, caption: "On our way together", date: "April 10, 2025" },
-    { src: "photos/IMG20250410155404.jpg", w: 2592, h: 1458, caption: "My favourite smile", date: "April 10, 2025" },
-    { src: "photos/IMG20250410162120.jpg", w: 2592, h: 1944, caption: "By the water with you", date: "April 10, 2025" },
-    { src: "photos/IMG20250603164657.jpg", w: 1458, h: 2592, caption: "Holding on tight", date: "June 3, 2025" },
-    { src: "photos/PXL_20260719_164343328.NIGHT.jpg", w: 2592, h: 1458, caption: "Cozy café afternoon", date: "July 19, 2026" },
-    { src: "photos/PXL_20261119_163201191.NIGHT.jpg", w: 2592, h: 1458, caption: "Picking what to eat", date: "November 19, 2026" },
-    { src: "photos/IMG20261119163225.jpg", w: 2296, h: 4080, caption: "Waiting for our food", date: "November 19, 2026" },
-    { src: "photos/PXL_20261121_160138544.NIGHT.jpg", w: 2160, h: 3840, caption: "A little sparkle", date: "November 21, 2026" },
-    { src: "photos/IMG20261121162135.jpg", w: 2592, h: 1458, caption: "Pizza date", date: "November 21, 2026" },
+    { src: "photos/IMG_20250329_234341.jpg", w: 1400, h: 1184, caption: "Half hearts, whole love", date: "March 29, 2025" },
+    { src: "photos/IMG20250410155402.jpg", w: 1400, h: 787, caption: "On our way together", date: "April 10, 2025" },
+    { src: "photos/IMG20250410155404.jpg", w: 1400, h: 787, caption: "My favourite smile", date: "April 10, 2025" },
+    { src: "photos/IMG20250410162120.jpg", w: 1400, h: 1050, caption: "By the water with you", date: "April 10, 2025" },
+    { src: "photos/IMG20250603164657.jpg", w: 787, h: 1400, caption: "Holding on tight", date: "June 3, 2025" },
+    { src: "photos/PXL_20260719_164343328.NIGHT.jpg", w: 1400, h: 787, caption: "Cozy café afternoon", date: "July 19, 2026" },
+    { src: "photos/PXL_20261119_163201191.NIGHT.jpg", w: 1400, h: 787, caption: "Picking what to eat", date: "November 19, 2026" },
+    { src: "photos/IMG20261119163225.jpg", w: 788, h: 1400, caption: "Waiting for our food", date: "November 19, 2026" },
+    { src: "photos/PXL_20261121_160138544.NIGHT.jpg", w: 788, h: 1400, caption: "A little sparkle", date: "November 21, 2026" },
+    { src: "photos/IMG20261121162135.jpg", w: 1400, h: 787, caption: "Pizza date", date: "November 21, 2026" },
     // Snapchat photos had no date in their filename or EXIF metadata — add dates & reorder if you'd like:
-    { src: "photos/Snapchat-11396779.jpg", w: 1920, h: 1080, caption: "Café selfie", date: "" },
+    { src: "photos/Snapchat-11396779.jpg", w: 1400, h: 788, caption: "Café selfie", date: "" },
     { src: "photos/Snapchat-1106238172.jpg", w: 720, h: 1280, caption: "Sweetest moment", date: "" },
-    { src: "photos/Snapchat-395691182.jpg", w: 1080, h: 1920, caption: "Silly and cute", date: "" }
+    { src: "photos/Snapchat-395691182.jpg", w: 788, h: 1400, caption: "Silly and cute", date: "" }
   ]
 };

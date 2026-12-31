@@ -396,15 +396,23 @@
     document.body.classList.add("locked");
   };
 
-  /* ---------- anti-save & screenshot deterrence ---------- */
-  let shieldTimer = 0;
+  /* ---------- anti-save & Android/web screenshot deterrence ---------- */
+  let shieldTimer = 0, shieldLockedUntil = 0;
   function showShield(ms) {
     document.body.classList.add("shield");
     clearTimeout(shieldTimer);
-    if (ms) shieldTimer = setTimeout(() => { if (!document.hidden && document.hasFocus()) document.body.classList.remove("shield"); }, ms);
+    if (ms) {
+      shieldLockedUntil = Math.max(shieldLockedUntil, performance.now() + ms);
+      shieldTimer = setTimeout(() => {
+        shieldLockedUntil = 0;
+        if (!document.hidden && document.hasFocus()) document.body.classList.remove("shield");
+      }, ms);
+    }
   }
-  function hideShield() {
+  function hideShield(force) {
+    if (!force && performance.now() < shieldLockedUntil) return;
     clearTimeout(shieldTimer);
+    shieldLockedUntil = 0;
     document.body.classList.remove("shield");
   }
   ["contextmenu", "dragstart", "copy", "cut", "selectstart"].forEach(ev =>
@@ -424,7 +432,7 @@
       (mod && e.shiftKey && (k === "i" || k === "j" || k === "c"));
     if (isShot) {
       e.preventDefault();
-      showShield(1600);
+      showShield(2400);
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText("").catch(() => {});
     } else if (isSaveOrInspect) {
       e.preventDefault();
@@ -433,14 +441,34 @@
   addEventListener("keydown", blockKeys, { capture: true });
   addEventListener("keyup", e => {
     if (e.key === "PrintScreen" || e.keyCode === 44) {
-      showShield(1600);
+      showShield(2400);
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText("").catch(() => {});
     }
   }, { capture: true });
+  // Detect 3-finger Android screenshot gestures immediately before capture completes
+  const onMultiTouch = e => {
+    if (e.touches && e.touches.length >= 3) {
+      showShield(2500);
+      return;
+    }
+    hideShield(false);
+  };
+  addEventListener("touchstart", onMultiTouch, { capture: true, passive: true });
+  addEventListener("touchmove", e => { if (e.touches && e.touches.length >= 3) showShield(2500); }, { capture: true, passive: true });
+  // Blank whole page + photo preview on focus loss, Android Recents/App Switcher, lifecycle freeze, or print
   addEventListener("blur", () => showShield(0));
-  addEventListener("focus", hideShield);
-  addEventListener("pointerdown", hideShield, { passive: true });
-  addEventListener("touchstart", hideShield, { passive: true });
+  addEventListener("pagehide", () => showShield(0));
+  addEventListener("beforeprint", () => showShield(0));
+  document.addEventListener("freeze", () => showShield(0));
+  addEventListener("focus", () => hideShield(false));
+  addEventListener("pageshow", () => hideShield(true));
+  addEventListener("afterprint", () => hideShield(true));
+  document.addEventListener("resume", () => hideShield(true));
+  addEventListener("pointerdown", () => hideShield(false), { passive: true });
+  // Block browser tab screen-capture API if invoked
+  if (navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) {
+    try { navigator.mediaDevices.getDisplayMedia = () => Promise.reject(new DOMException("Disabled", "NotAllowedError")); } catch (e) {}
+  }
 
   /* ---------- background music (always on by default; smooth autoplay + gesture unlock) ---------- */
   const bgm = $("#bgm");

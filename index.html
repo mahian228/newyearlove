@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F7C6D7">
+<title>Our Little Memories</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Quicksand:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+<div id="prog" aria-hidden="true"></div>
+
+<section id="welcome" aria-label="Welcome">
+  <div class="fx" id="hw" aria-hidden="true"></div>
+  <button id="liteBtn" class="lite-btn" aria-pressed="false">Lite mode: off</button>
+  <button class="env" id="env" aria-label="Open the envelope">
+    <span class="e-back"></span><span class="e-flap"></span>
+    <span class="e-card hand">♡</span>
+    <span class="e-front"></span><span class="e-seal">♡</span>
+  </button>
+  <h1 class="hand" id="wTitle"></h1>
+  <button class="btn" id="wBtn"></button>
+</section>
+
+<main>
+  <section id="newyear" class="scene hero">
+    <div class="fx" aria-hidden="true"><span class="tw" style="left:12%;top:14%">✦</span><span class="tw d2" style="left:82%;top:20%">★</span><span class="tw d3" style="left:14%;top:74%">✿</span><span class="tw" style="left:86%;top:74%">♡</span></div>
+    <p class="hand sub" id="forName"></p>
+    <h2 class="serif ny">Happy New Year</h2>
+    <p class="serif year">2027</p>
+    <div class="orn" aria-hidden="true"><span>✦</span><span>♡</span><span>✦</span></div>
+    <p class="greet" id="greet"></p>
+    <button class="btn" id="toGallery">See Our Memories ↓</button>
+  </section>
+
+  <section id="gallery" class="scene">
+    <p class="eyebrow rv" aria-hidden="true">✦ Scrapbook ✦</p>
+    <h2 class="serif h2 rv" id="gTitle"></h2>
+    <div class="orn rv" aria-hidden="true"><span>✦</span><span>♡</span><span>✦</span></div>
+    <p class="hint rv" id="gHint"></p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="message" class="scene">
+    <p class="eyebrow rv" aria-hidden="true">✦ A Note For You ✦</p>
+    <button class="btn" id="lBtn" aria-expanded="false" aria-controls="lWrap"></button>
+    <div class="lwrap" id="lWrap"><div class="lclip"><article class="paper">
+      <span class="paper-seal" aria-hidden="true">♡</span>
+      <h3 class="hand" id="lHi"></h3><div id="lBody"></div>
+      <p class="hand sign"><span id="lOut"></span><br><span id="lFrom"></span></p>
+    </article></div></div>
+  </section>
+
+  <section id="final" class="scene fin">
+    <div class="fx" id="fw" aria-hidden="true"></div>
+    <div class="fx" id="sp" aria-hidden="true"></div>
+    <p class="eyebrow fin-eye" aria-hidden="true">✦ Forever &amp; Always ✦</p>
+    <h2 class="serif cheers" id="fTitle"></h2>
+    <div class="orn fin-orn" aria-hidden="true"><span>✦</span><span>♡</span><span>✦</span></div>
+    <p class="greet" id="fMsg"></p>
+    <button class="btn btn-gold" id="replay"></button>
+  </section>
+</main>
+
+<div id="viewer" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button id="vclose" class="vb" aria-label="Close photo">✕</button>
+  <p id="vcount" class="hand"></p>
+  <img id="vimg" alt="">
+  <p id="vcap" class="hand"></p>
+  <button id="vprev" class="vb nav l" aria-label="Previous photo">‹</button>
+  <button id="vnext" class="vb nav r" aria-label="Next photo">›</button>
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

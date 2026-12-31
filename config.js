@@ -2,11 +2,27 @@
 window.CONFIG = {
   title: "Our Little Memories",          // browser tab title
   name: "My Love",                        // the person's name
-  welcomeTitle: "A Little Surprise for You ♡",
+  welcomeTitle: "A Little Surprise for You",
   welcomeButton: "Open Your Memories",
+  passcode: {
+    enabled: true,
+    code: "110924",                       // proposal date DDMMYY
+    placeholder: "Enter secret code",
+    hint: "Hint: Proposal date DDMMYY 6 numbers",
+    wrongMessage: "Almost! Try again, my love"
+  },
+  newYearTag: "Since 11 · 09 · 2024",
   newYearGreeting: "Another year, and I still want to spend it with you. Here are a few of my favourite moments, saved just for you.",
   galleryTitle: "Our Little Memories",
   galleryHint: "Tap a photo to open it. Swipe to see more.",
+  promisesTitle: "Promises for 2027",
+  promisesHint: "Tap a card to flip it",
+  promises: [
+    { icon: "date", title: "More Little Dates", text: "More café afternoons, late-night snacks, and spontaneous rides together." },
+    { icon: "heart", title: "Always Your Safe Place", text: "To listen with patience, hold your hand tight, and cheer for every dream you chase." },
+    { icon: "camera", title: "Capturing Every Smile", text: "Taking way too many photos so we never run out of memories to look back on." },
+    { icon: "rose", title: "Choosing You Daily", text: "Loving you on the quiet ordinary days just as much as the big special ones." }
+  ],
   letterButton: "Read My Message",
   letter: [
     "Thank you for every laugh, every quiet evening and every small adventure we shared this year.",
@@ -14,10 +30,11 @@ window.CONFIG = {
     "I can't wait to fill the next pages with you."
   ],
   letterSignoff: "All yours,",
-  letterFrom: "Mahian ♡",
+  letterFrom: "Mahian",
   finalTitle: "Cheers to 2027!",
   finalMessage: "May this year be full of warm hugs, big dreams and many more photos together. I love you.",
   replayButton: "Replay Our Memories",
+  finalHint: "Tap anywhere on the night sky for fireworks",
 
   // Photos: put files in /photos. w/h = real pixel size (any size ratio works; used to prevent layout shift).
   // Landscape photos (w > h) automatically get a wide card. Missing files show a cute placeholder.
@@ -35,6 +52,6 @@ window.CONFIG = {
     // Snapchat photos had no date in their filename or EXIF metadata — add dates & reorder if you'd like:
     { src: "photos/Snapchat-11396779.jpg", w: 1920, h: 1080, caption: "Café selfie", date: "" },
     { src: "photos/Snapchat-1106238172.jpg", w: 720, h: 1280, caption: "Sweetest moment", date: "" },
-    { src: "photos/Snapchat-395691182.jpg", w: 1080, h: 1920, caption: "Silly and cute ♡", date: "" }
+    { src: "photos/Snapchat-395691182.jpg", w: 1080, h: 1920, caption: "Silly and cute", date: "" }
   ]
 };

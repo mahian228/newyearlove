@@ -252,6 +252,84 @@
     if (o) setTimeout(() => w.scrollIntoView({ block: "center" }), 250);
   };
 
+  /* ---------- press & hold warm hug ---------- */
+  const hugCfg = C.hug, hugBox = $("#hugBox"), hugBtn = $("#hugBtn"), hugProg = $("#hugProg"), hugLbl = $("#hugLbl"), hugMsg = $("#hugMsg"), hugFx = $("#hugFx");
+  if (hugCfg && hugBox && hugBtn && hugProg) {
+    const CIRC = 327, HOLD_MS = 2200;
+    let hRaf = 0, hStart = 0, hProg = 0, holding = false, midVib = false;
+    if (hugLbl) hugLbl.textContent = hugCfg.label || "Press & hold for a warm hug";
+    if (hugMsg) hugMsg.textContent = hugCfg.message || "";
+    const setRing = p => { hugProg.style.strokeDashoffset = (CIRC * (1 - p)).toFixed(1); };
+    const spawnHugHearts = () => {
+      if (!hugFx || reduce) return;
+      const cols = ["#8C2D46", "#B88B4A", "#C96E82", "#D8B06B", "#7E243C"];
+      for (let i = 0; i < 10; i++) {
+        const a = (Math.PI * 2 * i) / 10 + (Math.random() * .35 - .17);
+        const dist = rnd(58, 102);
+        const s = svgEl(HEART_PATH, "", rnd(13, 19));
+        s.style.cssText = `--hx:${Math.round(Math.cos(a) * dist)}px;--hy:${Math.round(Math.sin(a) * dist - 14)}px;--hr:${rnd(-24, 24)}deg;--hc:${cols[i % cols.length]}`;
+        hugFx.appendChild(s);
+        setTimeout(() => s.remove(), 1300);
+      }
+    };
+    const finishHug = () => {
+      holding = false; cancelAnimationFrame(hRaf); hProg = 1; setRing(1);
+      hugBtn.classList.remove("holding");
+      hugBox.classList.add("done");
+      if (hugLbl) hugLbl.textContent = hugCfg.doneLabel || "Warm hug delivered";
+      if (navigator.vibrate) try { navigator.vibrate([40, 60, 75]); } catch (e) {}
+      spawnHugHearts();
+    };
+    const tickHold = now => {
+      if (!holding) return;
+      hProg = Math.min(1, (now - hStart) / HOLD_MS);
+      setRing(hProg);
+      if (!midVib && hProg >= 0.5) {
+        midVib = true;
+        if (navigator.vibrate) try { navigator.vibrate(25); } catch (e) {}
+      }
+      if (hProg >= 1) finishHug();
+      else hRaf = requestAnimationFrame(tickHold);
+    };
+    const startHold = e => {
+      if (e && e.type === "pointerdown" && e.button > 0) return;
+      if (holding) return;
+      holding = true; midVib = false;
+      cancelAnimationFrame(hRaf);
+      hStart = performance.now();
+      hProg = 0; setRing(0);
+      hugBtn.classList.add("holding");
+      if (hugLbl) hugLbl.textContent = hugCfg.holding || "Holding you close...";
+      if (navigator.vibrate) try { navigator.vibrate(20); } catch (e) {}
+      hRaf = requestAnimationFrame(tickHold);
+    };
+    const stopHold = () => {
+      if (!holding) return;
+      holding = false; cancelAnimationFrame(hRaf);
+      hugBtn.classList.remove("holding");
+      const from = hProg, t0 = performance.now();
+      const unwind = now => {
+        const p = Math.min(1, (now - t0) / 260);
+        hProg = from * (1 - p);
+        setRing(hugBox.classList.contains("done") ? 1 : hProg);
+        if (p < 1 && !holding && !hugBox.classList.contains("done")) hRaf = requestAnimationFrame(unwind);
+      };
+      if (!hugBox.classList.contains("done")) {
+        if (hugLbl) hugLbl.textContent = hugCfg.label || "Press & hold for a warm hug";
+        hRaf = requestAnimationFrame(unwind);
+      } else {
+        setRing(1);
+        if (hugLbl) hugLbl.textContent = hugCfg.doneLabel || "Warm hug delivered";
+      }
+    };
+    hugBtn.addEventListener("pointerdown", startHold);
+    ["pointerup", "pointerleave", "pointercancel"].forEach(ev => hugBtn.addEventListener(ev, stopHold));
+    hugBtn.addEventListener("keydown", e => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); startHold(e); } });
+    hugBtn.addEventListener("keyup", e => { if (e.key === " " || e.key === "Enter") stopHold(); });
+  } else if (hugBox) {
+    hugBox.hidden = true;
+  }
+
   /* ---------- reveal on scroll (observe once) ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
   document.querySelectorAll(".rv").forEach(el => io.observe(el));
@@ -306,6 +384,11 @@
   $("#replay").onclick = () => {
     closeViewer(false);
     $("#lWrap").classList.remove("open"); $("#lBtn").textContent = C.letterButton; $("#lBtn").setAttribute("aria-expanded", "false");
+    if ($("#hugBox")) {
+      $("#hugBox").classList.remove("done");
+      if ($("#hugProg")) $("#hugProg").style.strokeDashoffset = "327";
+      if ($("#hugLbl") && C.hug) $("#hugLbl").textContent = C.hug.label || "";
+    }
     document.querySelectorAll(".pcard.flipped").forEach(c => { c.classList.remove("flipped"); c.setAttribute("aria-pressed", "false"); });
     window.scrollTo({ top: 0, behavior: "instant" });
     opened = false; $("#env").classList.remove("open");

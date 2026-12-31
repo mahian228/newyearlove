@@ -31,6 +31,12 @@ window.CONFIG = {
   ],
   letterSignoff: "All yours,",
   letterFrom: "Mahian",
+  hug: {
+    label: "Press & hold for a warm hug",
+    holding: "Holding you close...",
+    doneLabel: "Warm hug delivered — hold again anytime",
+    message: "Close your eyes for a second — this is me wrapping my arms around you tightly, wishing I could hold you right now. Happy New Year, my love."
+  },
   finalTitle: "Cheers to 2027!",
   finalMessage: "May this year be full of warm hugs, big dreams and many more photos together. I love you.",
   replayButton: "Replay Our Memories",

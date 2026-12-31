@@ -408,6 +408,70 @@ body.locked .hero-card{opacity:0;transform:translateY(18px) scale(.985)}
 .paper .sign{margin-top:16px;text-align:right;color:var(--wine);font-size:30px;line-height:1.15}
 .sign-heart{display:inline-block;vertical-align:-2px;margin-left:6px;color:var(--wine)}
 
+/* press & hold warm hug */
+.hug-box{
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  width:100%;max-width:440px;margin-top:26px;text-align:center;
+}
+.hug-sprig{margin:0 auto 6px}
+.hug-btn{
+  position:relative;width:116px;height:116px;border-radius:50%;
+  display:grid;place-items:center;touch-action:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.hug-ring{position:absolute;inset:0;transform:rotate(-90deg);pointer-events:none}
+.hug-track{fill:none;stroke:rgba(184,139,74,.28);stroke-width:3}
+.hug-prog{
+  fill:none;stroke:var(--gold);stroke-width:3.5;stroke-linecap:round;
+  stroke-dasharray:327;stroke-dashoffset:327;
+}
+.hug-core{
+  width:84px;height:84px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 34% 28%,#B33856,#7E2038 62%,#561123 100%);
+  color:#F6DFC0;
+  box-shadow:0 10px 24px -8px rgba(84,21,39,.48),inset 0 0 0 3px rgba(226,196,138,.48);
+  transition:transform .22s ease,box-shadow .25s ease;
+}
+.hug-btn.holding .hug-core{
+  transform:scale(.94);
+  box-shadow:0 0 0 10px rgba(226,196,138,.26),0 10px 24px -8px rgba(84,21,39,.52),inset 0 0 0 3px rgba(226,196,138,.75);
+  animation:hugBeat .75s ease-in-out infinite;
+}
+.hug-box.done .hug-core{
+  box-shadow:0 0 0 6px rgba(226,196,138,.3),0 12px 26px -8px rgba(84,21,39,.45),inset 0 0 0 3px rgba(226,196,138,.68);
+}
+@keyframes hugBeat{
+  0%,100%{transform:scale(.94)}
+  45%{transform:scale(1.03)}
+}
+.hug-lbl{
+  font-family:"Lora",Georgia,serif;font-style:italic;font-size:14.5px;color:var(--muted);
+  min-height:22px;transition:color .25s ease;
+}
+.hug-box.done .hug-lbl{color:var(--wine)}
+.hug-note{
+  display:grid;grid-template-rows:0fr;opacity:0;width:100%;
+  transition:grid-template-rows .75s ease,opacity .55s ease;
+}
+.hug-box.done .hug-note{grid-template-rows:1fr;opacity:1}
+.hug-note-in{overflow:hidden;min-height:0}
+.hug-note p{
+  margin-top:6px;padding:20px 22px;border-radius:6px;
+  background:#FFFDF8;border:1px solid rgba(184,139,74,.38);
+  box-shadow:0 12px 26px -14px rgba(46,28,33,.24),inset 0 0 0 5px #FFFDF8,inset 0 0 0 6px rgba(126,36,60,.14);
+  font-size:24px;line-height:1.3;color:var(--wine-dark);
+}
+.hug-fx{position:absolute;inset:0;pointer-events:none}
+.hug-fx svg{
+  position:absolute;left:50%;top:50%;margin:-8px 0 0 -8px;
+  color:var(--hc,var(--wine2));
+  animation:hugPop 1.25s cubic-bezier(.16,.85,.3,1) forwards;
+}
+@keyframes hugPop{
+  0%{transform:translate3d(0,0,0) scale(.4);opacity:1}
+  100%{transform:translate3d(var(--hx,0px),var(--hy,-70px),0) scale(1.1) rotate(var(--hr,12deg));opacity:0}
+}
+
 /* final - warm velvet midnight burgundy & antique gold sky */
 .fin{
   min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;
